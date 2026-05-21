@@ -1,0 +1,8 @@
+{
+  "name": "crown-printing-salespage",
+  "version": "1.0.0",
+  "description": "Crown Printing - Where You're Treated Like Royalty",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

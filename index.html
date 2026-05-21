@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown Printing | Where You're Treated Like Royalty</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4E4BC;
+            --navy: #1a1a2e;
+            --navy-light: #16213e;
+            --white: #ffffff;
+            --gray: #f8f9fa;
+            --text: #2d3436;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--white);
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '👑';
+            position: absolute;
+            font-size: 400px;
+            opacity: 0.03;
+            top: -100px;
+            right: -100px;
+        }
+        
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        
+        .hero .tagline {
+            color: var(--gold);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 32px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-subhead {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+            color: var(--navy);
+            padding: 20px 48px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4);
+        }
+        
+        .hero-note {
+            margin-top: 24px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--navy);
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Problem Section */
+        .problem {
+            background: var(--gray);
+        }
+        
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        
+        .pain-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .pain-card h3 {
+            color: #e74c3c;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        /* Story Section */
+        .story-highlight {
+            background: linear-gradient(135deg, var(--gold-light) 0%, #fff 100%);
+            padding: 60px;
+            border-radius: 16px;
+            margin: 48px 0;
+            border: 2px solid var(--gold);
+        }
+        
+        .story-highlight p {
+            font-size: 1.25rem;
+            line-height: 2;
+            color: var(--navy);
+        }
+        
+        .story-highlight strong {
+            color: var(--gold);
+            font-weight: 600;
+        }
+        
+        /* Solution Section */
+        .solution-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+        
+        /* Products Section */
+        .products {
+            background: var(--navy);
+            color: var(--white);
+        }
+        
+        .products .section-title {
+            color: var(--gold);
+        }
+        
+        .products .section-subtitle {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 48px;
+        }
+        
+        .product-card {
+            background: rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--gold);
+        }
+        
+        .product-card h3 {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+        
+        /* Process Section */
+        .process-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin: 48px 0;
+        }
+        
+        .step {
+            display: flex;
+            gap: 32px;
+            align-items: flex-start;
+            padding: 32px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        
+        .step-number {
+            background: linear-gradient(135deg, var(--gold) 0%, #B8941F 100%);
+            color: var(--navy);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background: var(--gray);
+        }
+        
+        .testimonial-card {
+            background: var(--white);
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+            margin: 32px 0;
+            position: relative;
+        }
+        
+        .testimonial-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 120px;
+            color: var(--gold);
+            opacity: 0.2;
+            position: absolute;
+            top: -20px;
+            left: 24px;
+        }
+        
+        .testimonial-text {
+            font-size: 1.25rem;
+            line-height: 1.9;
+            color: var(--navy);
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--text);
+        }
+        
+        .testimonial-role {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Objections */
+        .objections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin: 48px 0;
+        }
+        
+        .objection-item {
+            background: var(--white);
+            padding: 32px;
+            border-radius: 12px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        
+        .objection-item h4 {
+            color: var(--navy);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .objection-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Guarantee */
+        .guarantee {
+            background: linear-gradient(135deg, var(--gold-light) 0%, #fff 100%);
+            padding: 60px;
+            border-radius: 16px;
+            text-align: center;
+            margin: 48px 0;
+            border: 2px solid var(--gold);
+        }
+        
+        .guarantee-icon {
+            font-size: 4rem;
+            margin-bottom: 24px;
+        }
+        
+        .guarantee h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--navy);
+            margin-bottom: 16px;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 24px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        
+        .contact-info {
+            margin-top: 40px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .contact-info p {
+            font-size: 1.1rem;
+            margin: 8px 0;
+        }
+        
+        .contact-info a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f0f1a;
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .step {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .story-highlight,
+            .guarantee {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <h1>Crown Printing</h1>
+        <p class="tagline">Where You're Treated Like Royalty</p>
+        <p class="hero-subhead">
+            The print partner schools and sports teams trust when deadlines matter, quality counts, and parents expect nothing less than perfect.
+        </p>
+        <a href="#contact" class="btn-primary">Schedule Your Free Consultation</a>
+        <p class="hero-note">⚡ Average quote response time: Under 2 hours</p>
+    </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="problem">
+    <div class="container">
+        <h2 class="section-title">Sound Familiar?</h2>
+        <p class="section-subtitle">If you've worked with "the other guys," you've probably experienced at least one of these nightmares:</p>
+        
+        <div class="pain-points">
+            <div class="pain-card">
+                <h3>⏰ The Deadline Disaster</h3>
+                <p>Your event is in 3 days and your banners still haven't arrived. You're making frantic calls while parents are asking where their kids' team shirts are. The stress is unreal.</p>
+            </div>
+            <div class="pain-card">
+                <h3>💸 The Hidden Cost Trap</h3>
+                <p>You got a "great quote" but somehow the final bill is 40% higher. Setup fees, rush charges, color corrections, delivery fees—it never ends.</p>
+            </div>
+            <div class="pain-card">
+                <h3>😤 The Quality Letdown</h3>
+                <p>The shirts finally arrive but the logo is blurry, the colors are wrong, and half the order is the wrong size. Now you're the one explaining to angry parents.</p>
+            </div>
+            <div class="pain-card">
+                <h3>🤷 The Ghost Treatment</h3>
+                <p>You send emails that go unanswered for days. You call and get voicemail. You're just another number in their queue, not a valued partner.</p>
+            </div>
+        </div>
+        
+        <div class="story-highlight">
+            <p>
+                Here's what nobody tells you: <strong>the printing industry has changed.</strong> The old guard has retired. The new management is cutting corners, rushing jobs, and treating customers like transactions instead of partners. Schools and teams are getting burned—repeatedly—and they're tired of it.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- THE SOLUTION -->
+<section class="solution">
+    <div class="container">
+        <h2 class="section-title">What If Printing Actually Worked?</h2>
+        <p class="section-subtitle">Imagine a world where your print partner shows up, delivers quality, and treats you like you matter. That's not a fantasy—that's Crown Printing.</p>
+        
+        <div class="solution-features">
+            <div class="feature-card">
+                <div class="feature-icon">👑</div>
+                <h3>Your Dedicated Account Rep</h3>
+                <p>One person who knows your name, your brand, your deadlines. No bouncing between departments. No explaining yourself ten times. Just one professional who treats your project like it's their own.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Professional Design Included</h3>
+                <p>Our in-house designer ensures your banners, shirts, and materials look polished and professional. No more DIY disasters or paying extra for basic design work.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Speed Without Sacrifice</h3>
+                <p>We hit deadlines. Period. Our streamlined process means you get your order when you need it—without cutting corners on quality or charging ridiculous rush fees.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Transparent Pricing</h3>
+                <p>The price we quote is the price you pay. No hidden fees. No surprise charges. Lower setup costs than the competition, and we tell you exactly what you're getting upfront.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products">
+    <div class="container">
+        <h2 class="section-title">What We Create</h2>
+        <p class="section-subtitle">Specializing in the products schools and sports teams need most</p>
+        
+        <div class="product-grid">
+            <div class="product-card">
+                <h3>🏆 Championship Banners</h3>
+                <p>Gym banners, tournament displays, championship celebrations, and commemorative signage. Indoor and outdoor options. Vibrant colors that pop and durable materials that last.</p>
+            </div>
+            <div class="product-card">
+                <h3>👕 Team Apparel</h3>
+                <p>T-shirts, sweatshirts, hoodies, jerseys, and fan gear. Screen printing and embroidery. Team names, numbers, logos—everything your squad needs to look unified and professional.</p>
+            </div>
+            <div class="product-card">
+                <h3>📋 Event Materials</h3>
+                <p>Programs, flyers, posters, tickets, and promotional materials. From the first announcement to the final thank-you, we've got your event covered.</p>
+            </div>
+            <div class="product-card">
+                <h3>🎓 School Essentials</h3>
+                <p>Yearbooks, spirit wear, fundraising materials, and administrative printing. Everything your school needs to operate smoothly and build community pride.</p>
+            </div>
+            <div class="product-card">
+                <h3>🏅 Awards & Recognition</h3>
+                <p>Certificates, plaques, trophies, and recognition items. Celebrate achievements in style with professional-quality awards that recipients will treasure.</p>
+            </div>
+            <div class="product-card">
+                <h3>📦 Custom Projects</h3>
+                <p>Have something unique in mind? We love custom challenges. If you can dream it, we can likely print it. Let's talk about your vision.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process">
+    <div class="container">
+        <h2 class="section-title">The Crown Printing Experience</h2>
+        <p class="section-subtitle">Four simple steps to print perfection</p>
+        
+        <div class="process-steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Schedule Your Free Consultation</h3>
+                    <p>Call or email us. Tell us what you need, when you need it, and any special requirements. We'll ask the right questions to understand your project fully.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Receive Your Custom Quote</h3>
+                    <p>Within 2 hours (usually faster), you'll have a detailed, transparent quote. No hidden fees. No surprises. Just clear pricing for exactly what you need.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Design & Approval</h3>
+                    <p>Our designer creates your proofs. You review and approve. We make adjustments until it's perfect. No printing happens until you're 100% satisfied with the design.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Production & Delivery</h3>
+                    <p>We print with precision, package with care, and deliver on time. You'll get tracking info and updates. Your order arrives ready to impress.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+    <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <p class="section-subtitle">Real feedback from schools and teams who made the switch</p>
+        
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                After years of dealing with missed deadlines and poor quality from our old provider, finding Crown Printing was like a breath of fresh air. Our championship banners arrived three days early, and the quality was stunning. The parents were actually impressed—that never happened before!
+            </p>
+            <p class="testimonial-author">Sarah Mitchell</p>
+            <p class="testimonial-role">Athletic Director, Westfield High School</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                We ordered team shirts for 150 players and parents. Not only did Crown Printing beat the competitor's price by 20%, but they caught a sizing error in our order that would have been a disaster. That's the kind of attention to detail you can't put a price on.
+            </p>
+            <p class="testimonial-author">Marcus Rodriguez</p>
+            <p class="testimonial-role">Youth Soccer League Coordinator</p>
+        </div>
+        
+        <div class="testimonial-card">
+            <p class="testimonial-text">
+                As a small private school, we don't have a big budget. Crown Printing worked with us to create a fundraising program that actually made money. Their design team created materials that looked professional and helped us exceed our goals. They're not just a vendor—they're a partner.
+            </p>
+            <p class="testimonial-author">Jennifer Walsh</p>
+            <p class="testimonial-role">Development Director, St. Mary's Academy</p>
+        </div>
+    </div>
+</section>
+
+<!-- OBJECTIONS -->
+<section class="objections">
+    <div class="container">
+        <h2 class="section-title">Questions You Might Have</h2>
+        <p class="section-subtitle">We believe in transparency. Here are honest answers to common concerns.</p>
+        
+        <div class="objections-grid">
+            <div class="objection-item">
+                <h4>❓ "We've used the same printer for years. Is switching worth the hassle?"</h4>
+                <p>If your current printer is delivering on time, on budget, with great quality—stay with them. But if you're dealing with the problems we described above, one conversation with us will show you how much easier printing can be. The switch is seamless, and we handle all the details.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "We're on a tight budget. Can we really afford quality printing?"</h4>
+                <p>Surprisingly, yes. Our lower setup fees and transparent pricing often mean we cost less than "cheap" competitors who nickel-and-dime you. Plus, quality printing lasts longer and looks better—saving you money on reprints and replacements.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "What if we need something rushed?"</h4>
+                <p>We build realistic timelines into every quote, but we understand that emergencies happen. When they do, we communicate clearly about what's possible and what it costs. No vague promises, no last-minute surprises.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "We don't have design skills. Will that be a problem?"</h4>
+                <p>Not at all. Our professional designer is included in our service. Whether you have a rough sketch or just an idea, we'll create polished designs you'll be proud to display. This is part of what makes us different—we handle the creative heavy lifting.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "What if the order arrives and something's wrong?"</h4>
+                <p>We have a 100% satisfaction guarantee. If something isn't right, we fix it. Fast. No arguments, no runaround. We stand behind our work because we do it right the first time.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "We're not local. Can you still help us?"</h4>
+                <p>Absolutely. While we specialize in serving our regional community, we ship nationwide. Our consultation process works just as well over video call, and our shipping is reliable and trackable.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "How do we know you're different from the other guys?"</h4>
+                <p>Talk to us. Within five minutes, you'll feel the difference. We ask better questions. We listen. We actually care about your event's success. And our quotes are detailed and transparent—no hidden fees, no surprises.</p>
+            </div>
+            <div class="objection-item">
+                <h4>❓ "What about large or complex orders?"</h4>
+                <p>That's our sweet spot. Schools and sports teams often need 500+ items across multiple designs and sizes. We've built our process specifically to handle complexity without confusion. Your dedicated rep keeps everything organized and on track.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee-section">
+    <div class="container">
+        <div class="guarantee">
+            <div class="guarantee-icon">🛡️</div>
+            <h3>The Crown Printing Promise</h3>
+            <p style="font-size: 1.2rem; line-height: 1.8; color: #444;">
+                We guarantee on-time delivery, transparent pricing, and quality that exceeds your expectations. If we miss a deadline, misquote a price, or deliver subpar work, we make it right—immediately and completely. No excuses. No runaround. Just the royal treatment you deserve.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- WHO WE ARE -->
+<section class="about">
+    <div class="container">
+        <h2 class="section-title">Why Crown Printing Exists</h2>
+        <p class="section-subtitle">A decade of industry experience taught us what works—and what doesn't</p>
+        
+        <div class="story-highlight">
+            <p>
+                After working in the printing industry for over 10 years, I saw the same patterns repeat: businesses promising the world and delivering disappointment. Schools left scrambling when banners didn't arrive. Teams wearing mismatched, poor-quality shirts. Parents frustrated. Organizers stressed.
+            </p>
+            <p style="margin-top: 24px;">
+                I knew there was a better way. <strong>Crown Printing was built on a simple belief:</strong> Schools and sports teams deserve a print partner who treats them with respect, delivers on promises, and makes them look good. No cutting corners. No missed deadlines. No surprises.
+            </p>
+            <p style="margin-top: 24px;">
+                When you work with Crown Printing, you're not just another order number. You're a partner. And partners get treated like royalty.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="cta-section" id="contact">
+    <div class="container">
+        <h2>Ready to Experience the Crown Difference?</h2>
+        <p>Schedule a free consultation and discover how painless printing can be. No obligation. No pressure. Just honest answers and a clear path to getting exactly what you need.</p>
+        
+        <a href="tel:5551234567" class="btn-primary">Call Now: (555) 123-4567</a>
+        
+        <div class="contact-info">
+            <p>📧 Email: <a href="mailto:royalty@crownprinting.com">royalty@crownprinting.com</a></p>
+            <p>⏰ Average response time: Under 2 hours</p>
+            <p style="margin-top: 16px; font-size: 0.9rem; opacity: 0.7;">Serving schools, sports teams, and businesses throughout the region</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <p>👑 Crown Printing | Where You're Treated Like Royalty</p>
+        <p style="margin-top: 8px; opacity: 0.6;">© 2026 Crown Printing. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
